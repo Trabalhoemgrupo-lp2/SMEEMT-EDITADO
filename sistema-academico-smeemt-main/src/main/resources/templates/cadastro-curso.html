@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head th:replace="fragments/head :: head"></head>
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+<div th:replace="fragments/alerts :: alerts"></div>
+
+<main class="container my-5">
+    <div class="row g-4">
+        <div class="col-12 col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h4 mb-3">Cadastro de Curso</h2>
+
+                    <form th:action="@{/cursos/salvar}" method="post" th:object="${curso}">
+                        <div class="mb-3">
+                            <label class="form-label">Nome do Curso</label>
+                            <input type="text" class="form-control" th:field="*{nome}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Descrição</label>
+                            <input type="text" class="form-control" th:field="*{descricao}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Carga Horária (horas)</label>
+                            <input type="number" class="form-control" th:field="*{cargaHoraria}" required>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Salvar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h4 mb-3">Cursos Cadastrados</h2>
+
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Descrição</th>
+                                    <th>Carga Horária</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="c : ${cursos}">
+                                    <td th:text="${c.cursoId}"></td>
+                                    <td th:text="${c.nome}"></td>
+                                    <td th:text="${c.descricao}"></td>
+                                    <td th:text="${c.cargaHoraria}"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <a th:href="@{/}" class="btn btn-secondary mt-3">Voltar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
